@@ -4,6 +4,14 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+
+- The account booking detail follows the installation's rebooking limit through `reschedulable_until` instead of allowing one move only.
+
+### Compatibility
+
+- `canReschedule` no longer treats an earlier move as final. The account message `Du hast diese Buchung bereits einmal umgebucht.` is gone.
+
 ## [0.8.0] - 2026-11-13
 
 ### Added

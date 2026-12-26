@@ -448,8 +448,6 @@ export const defaultAccountMessages = Object.freeze({
   /** Customer terminology or message. */
   "Termin verschieben": "Termin verschieben",
   /** Customer terminology or message. */
-  "Du hast diese Buchung bereits einmal umgebucht.":
-    "Du hast diese Buchung bereits einmal umgebucht.",
   /** Customer terminology or message. */
   "Verschieben ist bis {0}, {1} Uhr möglich.":
     "Verschieben ist bis {0}, {1} Uhr möglich.",
@@ -1378,8 +1376,6 @@ export const englishAccountMessages: {
   /** Customer terminology or message. */
   "Termin verschieben": "Reschedule booking",
   /** Customer terminology or message. */
-  "Du hast diese Buchung bereits einmal umgebucht.":
-    "You have already rescheduled this booking once.",
   /** Customer terminology or message. */
   "Verschieben ist bis {0}, {1} Uhr möglich.":
     "You can reschedule until {0}, {1}.",

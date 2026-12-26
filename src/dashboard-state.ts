@@ -181,12 +181,11 @@ export function bookingAlreadyMoved(booking: RebookedBooking) {
     !!booking.moved_at
   );
 }
-/** Check cancellation, prior movement and the backend rescheduling cutoff.
+/** Check cancellation and the backend rescheduling cutoff, which is absent once the configured limit is reached.
  * @param booking - Authoritative customer booking.
  * @param now - Current instant as milliseconds since the Unix epoch. Defaults to Date.now(). Defaults to Date.now(). */
 export function canReschedule(booking: RebookedBooking, now = Date.now()) {
   return (
-    !bookingAlreadyMoved(booking) &&
     booking.customer_status === "CONFIRMED" &&
     !!booking.reschedulable_until &&
     Date.parse(booking.reschedulable_until) > now

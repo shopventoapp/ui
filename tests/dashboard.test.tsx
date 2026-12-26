@@ -156,7 +156,7 @@ describe("account state", () => {
       ),
     ).toBe(false);
   });
-  test("one rebooking is reflected when supplied by the API", () => {
+  test("an earlier move keeps rescheduling open while the API supplies a cutoff", () => {
     expect(bookingAlreadyMoved(booking())).toBe(false);
     expect(
       canReschedule(
@@ -164,6 +164,12 @@ describe("account state", () => {
           ...booking({ reschedulable_until: "2030-10-18T19:00:00+02:00" }),
           has_been_moved: true,
         },
+        now,
+      ),
+    ).toBe(true);
+    expect(
+      canReschedule(
+        { ...booking(), has_been_moved: true, reschedule_count: 2 },
         now,
       ),
     ).toBe(false);
