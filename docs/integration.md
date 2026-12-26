@@ -214,7 +214,7 @@ Newsletter uses the `NewsletterAdapter` (`status`, `subscribe`, `unsubscribe`) i
 
 QR encoding uses dependency-free `qrcode-generator` 2.0.4 by Kazuhiko Arase, MIT licensed, bundled into the build. SVGs encode the supplied ticket/pickup/voucher code locally, with a four-module quiet zone and the code also rendered as text. No external QR service is used.
 
-Rescheduling reuses `DateTimePicker` and trusts the API cut-off. A booking reported with `has_been_moved: true`, positive `reschedule_count`, or nonempty `moved_at` hides the action; absent fields mean not moved yet. ICS reuses `bookingCalendarFile`, adds a three-hour reminder, and retains Berlin DST rules. Withdrawal eligibility/quantities and article deadlines come from `withdrawal-items`, avoiding a mixed order's voucher deadline being shown as the deadline for all goods.
+Rescheduling reuses `DateTimePicker` and trusts the API cut-off. The API omits `reschedulable_until` once the configured number of rebookings is reached or the deadline has passed; earlier moves alone never disable the action. ICS reuses `bookingCalendarFile`, adds a three-hour reminder, and retains Berlin DST rules. Withdrawal eligibility/quantities and article deadlines come from `withdrawal-items`, avoiding a mixed order's voucher deadline being shown as the deadline for all goods.
 
 Unsupported APIs are omitted: payment retry, voucher claiming/gift transfer, guest magic links, data export, voucher expiry, address defaults, newsletter topic switches and full order timelines. The existing public voucher PDF endpoint necessarily includes the code; account page URLs contain only opaque IDs. No customer records are persisted by dashboard components.
 

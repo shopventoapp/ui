@@ -14,7 +14,6 @@ import type {
 import type { DashboardProps } from "./dashboard-components";
 import {
   berlinStartInstant,
-  bookingAlreadyMoved,
   canReschedule,
   orderBreakdown,
   orderStatus,
@@ -122,7 +121,7 @@ function Payments({
     </dl>
   );
 }
-/** Render a booking detail, ticket download and eligible one-time rescheduling. */
+/** Render a booking detail, ticket download and eligible rescheduling. */
 export function AccountEventDetail({
   booking: b,
   windows = [],
@@ -151,9 +150,7 @@ export function AccountEventDetail({
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [message, setMessage] = useState("");
-  const [movedHere, setMovedHere] = useState(false);
-  const alreadyMoved = movedHere || bookingAlreadyMoved(b);
-  const movable = !alreadyMoved && canReschedule(b);
+  const movable = canReschedule(b);
   const active =
     b.customer_status === "CONFIRMED" &&
     berlinStartInstant(b.date, b.start_time) > Date.now();
@@ -163,7 +160,6 @@ export function AccountEventDetail({
     try {
       await client.moveBooking(b.order_id, { timewindow_id: slot });
       setSheet(null);
-      setMovedHere(true);
       setMessage(text("Dein Termin wurde verschoben."));
       onChanged();
     } catch (e) {
@@ -268,7 +264,6 @@ export function AccountEventDetail({
                     className="btn-link"
                     type="button"
                     disabled={!movable}
-                    hidden={alreadyMoved}
                     onClick={() => {
                       setError("");
                       setSheet("move");
@@ -277,24 +272,22 @@ export function AccountEventDetail({
                     {text("Termin verschieben")}
                   </button>
                   <p className="small muted">
-                    {alreadyMoved
-                      ? text("Du hast diese Buchung bereits einmal umgebucht.")
-                      : movable
-                        ? text(
-                            "Verschieben ist bis {0}, {1} Uhr möglich.",
-                            accountDate(
-                              b.reschedulable_until ?? "",
-                              localeOptions,
-                            ),
-                            new Intl.DateTimeFormat(localeOptions.locale, {
-                              timeZone: "Europe/Berlin",
-                              hour: "2-digit",
-                              minute: "2-digit",
-                            }).format(new Date(b.reschedulable_until ?? "")),
-                          )
-                        : text(
-                            "Weniger als 48 Stunden bis zum Termin oder aktuell nicht verschiebbar: Verschieben geht jetzt nur noch telefonisch.",
-                          )}
+                    {movable
+                      ? text(
+                          "Verschieben ist bis {0}, {1} Uhr möglich.",
+                          accountDate(
+                            b.reschedulable_until ?? "",
+                            localeOptions,
+                          ),
+                          new Intl.DateTimeFormat(localeOptions.locale, {
+                            timeZone: "Europe/Berlin",
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          }).format(new Date(b.reschedulable_until ?? "")),
+                        )
+                      : text(
+                          "Weniger als 48 Stunden bis zum Termin oder aktuell nicht verschiebbar: Verschieben geht jetzt nur noch telefonisch.",
+                        )}
                   </p>
                 </>
               )}
